@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!--
+        ICMP (ping) checks on Android require executing the system `ping` binary via
+        Runtime.exec(). No special permissions are needed for this on API 26+, but the
+        implementation must handle per-platform differences in ping output format
+        (Linux vs Android's toybox ping).
+    -->
+    <uses-permission android:name="android.permission.INTERNET" />
+
+    <application
+        android:label="@string/app_name">
+
+        <service
+            android:name=".IcmpPluginService"
+            android:exported="true"
+            android:permission="com.systemhalted.mondonode.BIND_PLUGIN">
+            <intent-filter>
+                <action android:name="com.systemhalted.mondonode.PLUGIN" />
+            </intent-filter>
+        </service>
+
+
+        <activity
+            android:name=".AboutActivity"
+            android:label="About"
+            android:exported="false" />
+
+    </application>
+
+</manifest>
